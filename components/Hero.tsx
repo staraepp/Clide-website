@@ -61,7 +61,7 @@ export function Hero() {
           >
             <span>clide / dictation for Mac and Windows</span>
             <span>
-              macOS v{RELEASE.version} · Windows v{RELEASE.windowsVersion} · MIT
+              macOS v{RELEASE.version} · Windows · Standard and CUDA · MIT
             </span>
           </motion.p>
 

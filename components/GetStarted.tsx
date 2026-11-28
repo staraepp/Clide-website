@@ -9,7 +9,7 @@ const INSTALLERS = [
   {
     name: "macOS",
     requirements: `v${RELEASE.version} · Apple Silicon · macOS ${RELEASE.minMacOS}+`,
-    description: "Faster Whisper startup. Open the signed, notarized disk image and drag clide into Applications.",
+    description: "Open the signed, notarized disk image and drag clide into Applications.",
     asset: RELEASE.dmg,
   },
   {
@@ -20,8 +20,8 @@ const INSTALLERS = [
   },
   {
     name: "Windows with CUDA",
-    requirements: `v${RELEASE.windowsVersion} · Windows x64 · NVIDIA GPU · WebView2`,
-    description: "Optional CUDA 13 acceleration for Whisper and Parakeet. Requires a compatible NVIDIA driver. This installer is unsigned.",
+    requirements: `v${RELEASE.cudaVersion} · Windows x64 · WebView2`,
+    description: "Includes the launch crash fix. CUDA 13 for Tesla T4 and RTX 20/30/40/50, including RTX 5050. Requires NVIDIA driver 580 or newer. Unsigned installer. SmartScreen may warn. Models download only when selected.",
     asset: RELEASE.cuda,
   },
 ];

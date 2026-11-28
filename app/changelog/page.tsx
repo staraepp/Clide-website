@@ -15,14 +15,25 @@ export const metadata: Metadata = {
  */
 const RELEASES = [
   {
+    version: "2.1.4",
+    date: "28 November 2026",
+    tag: "Latest",
+    summary: "Fixes a crash during launch on macOS and Windows.",
+    changes: [
+      "Clide now registers its shared app state before creating the main and HUD windows. Previously, the first page command could run before the state existed and abort the release build.",
+      "The Windows CUDA installer replaces 2.1.3, which could crash on launch. It retains the same Tesla T4 and RTX 20/30/40/50 kernels, including RTX 5050 support.",
+      "The Apple Silicon DMG is signed, notarized, and stapled. The release also includes the signed macOS in-app update.",
+    ],
+  },
+  {
     version: "2.1.3",
     date: "27 November 2026",
-    tag: "Latest for macOS",
-    summary: "Whisper starts faster on Apple Silicon.",
+    summary: "Faster Whisper startup on Apple Silicon and a corrected Windows CUDA installer.",
     changes: [
       "Whisper already used Metal for inference. Clide now ships a precompiled default.metallib and loads it in place of compiling Metal shaders during the first model load.",
       "On an M2 Pro, Metal library load fell from 11.3 s to about 0.001 s, and app model load fell from about 9.45 s to 0.98 s. Warm-up inference took about 0.91 s, and a later 7.8 s dictation took about 0.44 s to transcribe.",
-      "The Apple Silicon DMG is signed, notarized, and stapled. Windows installers remain on 2.1.2.",
+      "The re-release keeps the same signed, notarized, and stapled Apple Silicon DMG. The standard Windows installer remains on 2.1.2.",
+      "The Windows CUDA 2.1.3 installer, superseded by 2.1.4 due to a launch crash, fixed model-load failures on RTX 30/40/50 GPUs. It ships kernels for Tesla T4 and RTX 20/30/40/50, including the RTX 5050.",
     ],
   },
   {
@@ -30,7 +41,7 @@ const RELEASES = [
     date: "27 November 2026",
     summary: "Clide is available on Windows x64 with local Whisper and Parakeet.",
     changes: [
-      "Adds a Windows x64 installer and an optional CUDA 13 build for compatible NVIDIA GPUs.",
+      "Introduces the standard Windows x64 installer. The original Tesla T4 CUDA build was superseded by 2.1.3.",
       "Models download when selected. The Apple Silicon DMG remains signed and notarized.",
     ],
   },

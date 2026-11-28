@@ -42,7 +42,7 @@ export default function DocsPage() {
       eyebrow="Documentation"
       title="Docs"
       width="wide"
-      updated={`macOS ${RELEASE.version} · Windows ${RELEASE.windowsVersion}`}
+      updated={`macOS ${RELEASE.version} · Windows ${RELEASE.windowsVersion} (standard) / ${RELEASE.cudaVersion} (CUDA)`}
     >
       <div className={styles.layout}>
         <DocsNav sections={SECTIONS} />
@@ -77,12 +77,25 @@ export default function DocsPage() {
               WebView2. Choose Whisper or Parakeet in clide and download a model to get started.
               Windows supports Verbatim and Polished. Apple Speech, live typing, Rewrite, and the macOS Accessibility steps below are Mac-specific.
             </p>
+            <h3>Windows with NVIDIA CUDA</h3>
             <p>
-              The optional <a href={RELEASE.cuda.url}>CUDA installer</a> requires a compatible
-              NVIDIA driver and GPU. The release notes describe its signing and testing status.
+              Use the <a href={RELEASE.cuda.url}>Windows CUDA {RELEASE.cudaVersion} installer</a> on
+              Windows x64 with WebView2 and NVIDIA driver 580 or newer for the bundled CUDA 13 runtime.
+              The installer is unsigned, so SmartScreen may warn. Models download only when selected.
             </p>
+            <p>
+              The 2.1.2 CUDA build shipped only Tesla T4 kernels and could fail on RTX 30/40/50 GPUs
+              with &ldquo;no kernel image is available&rdquo;. The multi-architecture build covers Tesla T4 and
+              RTX 20 (<code>sm_75</code>), RTX 30 (<code>sm_86</code>), RTX 40 (<code>sm_89</code>),
+              and RTX 50 including the RTX 5050 (<code>sm_120a</code>).
+            </p>
+            <p>
+              Use 2.1.4 in place of the 2.1.3 CUDA installer, which could crash at launch.
+              Clide now registers its state before Tauri opens the windows. The CUDA kernels are unchanged.
+            </p>
+            <CodeBlock code={`Get-FileHash "$HOME/Downloads/${RELEASE.cuda.file}" -Algorithm SHA256`} />
             <CodeBlock code={`Get-FileHash "$HOME/Downloads/${RELEASE.windows.file}" -Algorithm SHA256`} />
-            <p>Compare the result with the installer checksum in the <Link href="/#get-started">download section</Link>.</p>
+            <p>Compare the result with the <a href={`${RELEASES_URL}/download/v${RELEASE.version}/SHA256SUMS-${RELEASE.version}.txt`}>published release checksums</a> or the checksum in the <Link href="/#get-started">download section</Link>.</p>
             <div className="callout">
               <p>
                 The current macOS installer is signed with a Developer ID certificate and
@@ -289,7 +302,7 @@ export default function DocsPage() {
               its own: when one exists, the Update button appears, and only pressing it downloads
               the new version. The download is verified against a public key built into the app,
               so a package that was not signed by the project is rejected wherever it came from.
-              In-app updating was introduced in macOS 2.0.0. For macOS {RELEASE.version}, download the DMG from this site. Windows remains on {RELEASE.windowsVersion}.
+              In-app updating was introduced in macOS 2.0.0. For macOS {RELEASE.version}, download the DMG from this site. The 2.1.4 release also includes the macOS in-app update archive, signature, and manifest.
             </p>
           </section>
 

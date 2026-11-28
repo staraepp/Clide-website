@@ -10,18 +10,20 @@ export type Installer = {
   sha256: string;
 };
 
-const MAC_VERSION = "2.1.3";
+const MAC_VERSION = "2.1.4";
 const WINDOWS_VERSION = "2.1.2";
+const CUDA_VERSION = "2.1.4";
 
 export const RELEASE = {
   version: MAC_VERSION,
   windowsVersion: WINDOWS_VERSION,
+  cudaVersion: CUDA_VERSION,
   minMacOS: "13",
   dmg: {
     file: `clide_${MAC_VERSION}_aarch64.dmg`,
     url: `${RELEASES_URL}/download/v${MAC_VERSION}/clide_${MAC_VERSION}_aarch64.dmg`,
     size: "16.6 MiB",
-    sha256: "9bb1326c2fe8272de3c44571980ce3b8af92cb268ffdd3e12cd65bea950bdfdd",
+    sha256: "4b49fc3475540a73c0d3f137e37bb266c10709f2b4755f52d47beadbe10b8d67",
   },
   windows: {
     file: `clide_${WINDOWS_VERSION}_x64-setup.exe`,
@@ -30,10 +32,10 @@ export const RELEASE = {
     sha256: "5582080bd72f79850a5252bff69fabc22d1e57ddf434b01437dc0669541627f0",
   },
   cuda: {
-    file: `clide_${WINDOWS_VERSION}_cuda_x64-setup.exe`,
-    url: `${RELEASES_URL}/download/v${WINDOWS_VERSION}/clide_${WINDOWS_VERSION}_cuda_x64-setup.exe`,
-    size: "449.7 MiB",
-    sha256: "ef4c3eba739ff457505e25319d9dedcf46fb1c31fd0e6410233444e793688474",
+    file: `clide_${CUDA_VERSION}_cuda_x64-setup.exe`,
+    url: `${RELEASES_URL}/download/v${CUDA_VERSION}/clide_${CUDA_VERSION}_cuda_x64-setup.exe`,
+    size: "548.9 MiB",
+    sha256: "2e7dd4b555d1fc0be62e771380d29c194add86133cd4100195dfcb1864c1ce4e",
   },
 };
 
