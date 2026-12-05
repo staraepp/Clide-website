@@ -59,9 +59,9 @@ export function Hero() {
             animate={{ opacity: 1 }}
             transition={{ duration: 1, delay: 0.1 }}
           >
-            <span>clide / dictation for Mac and Windows</span>
+            <span>clide / dictation for Mac, Windows, and Linux</span>
             <span>
-              macOS v{RELEASE.version} · Windows · Standard and CUDA · MIT
+              v{RELEASE.version} · MIT licensed
             </span>
           </motion.p>
 
@@ -94,8 +94,8 @@ export function Hero() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, delay: 0.7, ease: EASE }}
             >
-              Hold a shortcut, speak, and clide types it into whatever app you
-              were in. Transcription runs on your device, with no account or API key.
+              Hold a shortcut and speak. Clide transcribes on your device, with no
+              account or API key. Paste finished dictations from the clipboard on Linux.
             </motion.p>
 
             <motion.div
@@ -111,6 +111,10 @@ export function Hero() {
               <a className={`btn btn-ghost ${styles.glass}`} href={RELEASE.windows.url}>
                 <DownloadIcon />
                 Download for Windows
+              </a>
+              <a className={`btn btn-ghost ${styles.glass}`} href={RELEASE.linux.url}>
+                <DownloadIcon />
+                Download for Linux
               </a>
               <a className="btn btn-ghost" href={REPO_URL} target="_blank" rel="noreferrer">
                 <GithubIcon />

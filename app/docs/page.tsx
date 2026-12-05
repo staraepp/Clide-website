@@ -42,7 +42,7 @@ export default function DocsPage() {
       eyebrow="Documentation"
       title="Docs"
       width="wide"
-      updated={`macOS ${RELEASE.version} · Windows ${RELEASE.windowsVersion} (standard) / ${RELEASE.cudaVersion} (CUDA)`}
+      updated={`macOS ${RELEASE.version} · Windows ${RELEASE.windowsVersion} (standard) / ${RELEASE.cudaVersion} (CUDA) · Linux ${RELEASE.linuxVersion}`}
     >
       <div className={styles.layout}>
         <DocsNav sections={SECTIONS} />
@@ -51,10 +51,9 @@ export default function DocsPage() {
           <section id="what-it-is">
             <h2>What clide is</h2>
             <p>
-              clide is a dictation utility for macOS and Windows. You hold a shortcut, speak,
-              and the text appears in whatever app you were already typing in.
-              Rust owns the microphone, the shortcut, transcription, and insertion;
-              React only draws the window.
+              clide is a dictation utility for macOS, Windows, and Linux. Hold a shortcut
+              and speak to transcribe on your device. On Linux, paste the finished
+              transcript into the app of your choice.
             </p>
             <p>
               It is free and MIT licensed, and transcription runs on your device. There is
@@ -104,6 +103,17 @@ export default function DocsPage() {
                 and has to be updated by hand.
               </p>
             </div>
+            <h3>Linux</h3>
+            <p>
+              Download the <a href={RELEASE.linux.url}>Linux x86-64 .deb</a> for Ubuntu 24.04 on
+              a 64-bit Intel or AMD PC. From the folder where you downloaded it, run
+              the command below. Open Clide and install a local Whisper or Parakeet model.
+            </p>
+            <CodeBlock code={`sudo apt install ./${RELEASE.linux.file}`} />
+            <p>
+              On X11 you can set the global shortcut in Clide. On Wayland your
+              desktop manages the shortcut. The Start dictation button works without a shortcut.
+            </p>
             <h3>Build from source on macOS</h3>
             <CodeBlock code={BUILD} />
             <p>
@@ -133,7 +143,7 @@ export default function DocsPage() {
           <section id="engines">
             <h2>Engines</h2>
             <p>
-              Whisper and Parakeet run locally on either platform. Apple Speech is available on macOS. Switching between
+              Whisper and Parakeet run locally on all three platforms. Apple Speech is available on macOS. Switching between
               them never changes anything else about your setup.
             </p>
             <table>
@@ -287,6 +297,7 @@ export default function DocsPage() {
               one paste away.
             </p>
             <p>On Windows, clide sends Unicode keystrokes to the focused app. If insertion fails, paste from the clipboard or copy the transcript from History.</p>
+            <p>On Linux, paste the finished transcript when the recording pill says Copied.</p>
             <p>On macOS, clide tries, in order:</p>
             <ul>
               <li><strong>Accessibility</strong>: writes straight into the focused control, and <em>verifies</em> the text actually changed rather than trusting the API&apos;s success code.</li>

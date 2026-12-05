@@ -18,8 +18,9 @@ const RELEASES = [
     version: "2.1.4",
     date: "28 November 2026",
     tag: "Latest",
-    summary: "Fixes a crash during launch on macOS and Windows.",
+    summary: "Fixes a launch crash on macOS and Windows and adds a Linux x86-64 download.",
     changes: [
+      "Added a .deb for Ubuntu 24.04 x86-64 on 5 December. It includes the main window, floating recording pill, and local transcription.",
       "Clide now registers its shared app state before creating the main and HUD windows. Previously, the first page command could run before the state existed and abort the release build.",
       "The Windows CUDA installer replaces 2.1.3, which could crash on launch. It retains the same Tesla T4 and RTX 20/30/40/50 kernels, including RTX 5050 support.",
       "The Apple Silicon DMG is signed, notarized, and stapled. The release also includes the signed macOS in-app update.",

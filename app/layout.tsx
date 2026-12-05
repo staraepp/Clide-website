@@ -25,9 +25,9 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  title: "clide — open-source dictation for Mac and Windows",
+  title: "clide — open-source dictation for Mac, Windows, and Linux",
   description:
-    "clide is free, open-source system-wide dictation for Mac and Windows. Run local speech recognition without an account or API keys.",
+    "clide is free, open-source system-wide dictation for Mac, Windows, and Linux. Run local speech recognition without an account or API keys.",
 };
 
 export const viewport: Viewport = {

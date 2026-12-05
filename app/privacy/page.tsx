@@ -23,7 +23,7 @@ export default function PrivacyPage() {
           clide is free, open-source software maintained by the{" "}
           <a href="https://github.com/staraepp" target="_blank" rel="noreferrer">staraepp</a>{" "}
           project. This policy covers two separate things: this website
-          (clide.staraep.fun), and the clide app for macOS and Windows. It
+          (clide.staraep.fun), and the clide app for macOS, Windows, and Linux. It
           does not cover the third-party services you may choose to connect.
         </p>
 
@@ -139,7 +139,7 @@ export default function PrivacyPage() {
         </p>
 
         <h3>Permissions</h3>
-        <p>Clide needs microphone access on both platforms. macOS also uses separate Accessibility and Speech Recognition permissions.</p>
+        <p>Clide needs microphone access on all platforms. macOS also uses separate Accessibility and Speech Recognition permissions.</p>
         <ul>
           <li><strong>Microphone:</strong> to record while you hold the shortcut.</li>
           <li><strong>Accessibility:</strong> to type the transcript into the app you were using.</li>

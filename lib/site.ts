@@ -13,11 +13,13 @@ export type Installer = {
 const MAC_VERSION = "2.1.4";
 const WINDOWS_VERSION = "2.1.2";
 const CUDA_VERSION = "2.1.4";
+const LINUX_VERSION = "2.1.4";
 
 export const RELEASE = {
   version: MAC_VERSION,
   windowsVersion: WINDOWS_VERSION,
   cudaVersion: CUDA_VERSION,
+  linuxVersion: LINUX_VERSION,
   minMacOS: "13",
   dmg: {
     file: `clide_${MAC_VERSION}_aarch64.dmg`,
@@ -30,6 +32,12 @@ export const RELEASE = {
     url: `${RELEASES_URL}/download/v${WINDOWS_VERSION}/clide_${WINDOWS_VERSION}_x64-setup.exe`,
     size: "17.1 MiB",
     sha256: "5582080bd72f79850a5252bff69fabc22d1e57ddf434b01437dc0669541627f0",
+  },
+  linux: {
+    file: `clide_${LINUX_VERSION}_amd64.deb`,
+    url: `${RELEASES_URL}/download/v${LINUX_VERSION}/clide_${LINUX_VERSION}_amd64.deb`,
+    size: "14.9 MiB",
+    sha256: "ba3907ebe3a26a05028bb59dae79093af8111fba62ab06f32b948b64b8cfcf2c",
   },
   cuda: {
     file: `clide_${CUDA_VERSION}_cuda_x64-setup.exe`,

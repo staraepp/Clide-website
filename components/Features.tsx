@@ -319,7 +319,7 @@ export function Features() {
           className={styles.engines5}
           eyebrow="Engines"
           title="Local speech recognition"
-          description="Whisper and Parakeet run on Mac and Windows. Apple Speech is built into macOS."
+          description="Whisper and Parakeet run on Mac, Windows, and Linux. Apple Speech is built into macOS."
           delay={0.08}
         >
           <EngineList />
@@ -341,7 +341,7 @@ export function Features() {
           className={styles.third}
           eyebrow="Insertion"
           title="Types into the focused app"
-          description="The Mac uses the steps below. Windows sends Unicode keystrokes. The transcript is available to paste if insertion fails."
+          description="The Mac uses the steps below. Windows sends Unicode keystrokes. On Linux, paste the transcript from the clipboard."
           delay={0.08}
         >
           <InsertCascade />

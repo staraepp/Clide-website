@@ -24,6 +24,12 @@ const INSTALLERS = [
     description: "Includes the launch crash fix. CUDA 13 for Tesla T4 and RTX 20/30/40/50, including RTX 5050. Requires NVIDIA driver 580 or newer. Unsigned installer. SmartScreen may warn. Models download only when selected.",
     asset: RELEASE.cuda,
   },
+  {
+    name: "Linux",
+    requirements: `v${RELEASE.linuxVersion} · Ubuntu 24.04 · x86-64`,
+    description: "Install the .deb package and download a local Whisper or Parakeet model. Paste finished dictations from the clipboard.",
+    asset: RELEASE.linux,
+  },
 ];
 
 export function GetStarted() {
